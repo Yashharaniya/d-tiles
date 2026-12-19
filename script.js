@@ -44,3 +44,4 @@ if (inquiryForm && formNote) {
     inquiryForm.reset();
   });
 }
+
