@@ -1,55 +1,54 @@
-# Static Frontend Deployment Guide (GitHub + Vercel + Hostinger Domain)
+# Static Frontend Deployment Guide (GitHub + Cloudflare + Hostinger Domain)
 
-A complete, reusable step-by-step reference for building a static frontend website (like **D Tiles** / `d-tile.in`), enabling automatic deployments on **Vercel (Free Hobby Plan)** via **GitHub**, and connecting a custom domain on **Hostinger**.
+A complete, reusable step-by-step reference for building a static frontend website (like **D Tiles** / `https://d-tile.in/`), enabling **lifetime free, commercial-allowed** auto-deployment on **Cloudflare** via **GitHub**, and connecting a custom domain registered on **Hostinger**.
+
+*(Includes an alternative **Vercel Hobby** section at the bottom if you ever want a personal/non-commercial deployment.)*
 
 ---
 
-## 1. Project Details (This Repository)
+## 1. Current Production Setup (This Project)
 
-- **Live Website:** `https://www.d-tile.in/` (`https://d-tile.in/` redirects `308` → `https://www.d-tile.in/`)
-- **Vercel Preview/Default URL:** `https://d-tiles.vercel.app`
+- **Primary URLs:** `https://d-tile.in/` and `https://www.d-tile.in/`
+- **Cloudflare Preview URL:** `https://d-tiles.yashmanstar.workers.dev`
 - **GitHub Repository:** `https://github.com/Yashharaniya/d-tiles.git` (branch: `main`)
-- **Hosting Plan:** Vercel **Hobby** (Free tier — automatic SSL + auto-deploy on every `git push` to `main`)
-- **DNS Provider:** Hostinger (`horizon.dns-parking.com`, `orbit.dns-parking.com`)
+- **Hosting Provider:** **Cloudflare Workers & Pages** (Free \$0/month tier — lifetime free, commercial use allowed, automatic SSL, GitHub auto-deploy on push to `main`)
+- **Domain Registrar:** Hostinger (Nameservers pointed to Cloudflare: `betty.ns.cloudflare.com`, `zac.ns.cloudflare.com`)
 
 ### File Structure
 ```text
 D TILES/
 ├── index.html              # Main landing page (entry point)
-├── styles.css              # Stylesheet
+├── styles.css              # Responsive stylesheet
 ├── script.js               # Client-side JavaScript
-├── vercel.json             # Prevents Vercel build errors for static HTML sites
+├── vercel.json             # Optional: keeps Vercel static builds safe if ever used
 ├── README.md               # Repository overview
-├── DEPLOYMENT_GUIDE.md     # This deployment & AI reference guide
-├── .gitignore              # Keeps local-only files (like DNS zone exports) out of Git
-└── d-tile.in-vercel.txt    # Local-only (gitignored) Hostinger DNS zone import file
+├── DEPLOYMENT_GUIDE.md     # This complete deployment & AI reference guide
+├── .gitignore              # Keeps local-only files (DNS zone exports) out of Git
+└── d-tile.in-vercel.txt    # Local-only (gitignored) DNS zone export backup
 ```
 
 ---
 
-## 2. Static Site Rules for Vercel (So AI / Future Projects Never Fail Build)
+## 2. Static Site Rules (So AI / Future Projects Work First Try)
 
-When creating a pure HTML/CSS/JS frontend (no React/Vite/Next.js build step):
+When building a pure HTML/CSS/JS frontend (no React/Vite/Next.js build step):
 
-1. Put `index.html` in the **root folder** (or a clean `public/` folder if configured).
-2. **Always include `vercel.json`** at the project root so Vercel never tries to run a framework build command or an accidentally typed command (avoiding `Error: [BUILD_UTILS_SPAWN_127] Command "index.html" exited with 127`):
-
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": null,
-  "installCommand": null,
-  "outputDirectory": "."
-}
-```
-
-3. Keep any local DNS export/import `.txt` files listed in `.gitignore` so they stay on your computer and are not deployed publicly:
-
-```gitignore
-d-tile.in-vercel.txt
-.DS_Store
-```
+1. Put `index.html` in the **root folder** (`/`).
+2. Keep local DNS exports/backups in `.gitignore` so they are never deployed publicly:
+   ```gitignore
+   d-tile.in-vercel.txt
+   .DS_Store
+   ```
+3. *(If also testing on Vercel)* Always include `vercel.json` at the root so Vercel never fails trying to run a build command:
+   ```json
+   {
+     "$schema": "https://openapi.vercel.sh/vercel.json",
+     "framework": null,
+     "buildCommand": null,
+     "installCommand": null,
+     "outputDirectory": "."
+   }
+   ```
 
 ---
 
@@ -58,7 +57,7 @@ d-tile.in-vercel.txt
 ### First-Time Setup for a New Project
 1. Create an **empty** repository on GitHub (`https://github.com/new`):
    - **Do NOT** initialize with `README`, `.gitignore`, or `license`.
-2. Initialize and push from the local project folder:
+2. Initialize and push from your local project folder:
 
 ```powershell
 git init
@@ -69,7 +68,7 @@ git remote add origin https://github.com/Yashharaniya/<repo-name>.git
 git push -u origin main
 ```
 
-### Everyday Workflow (Auto-Deploy After Any Edit)
+### Everyday Auto-Deploy Workflow
 Whenever you edit `index.html`, `styles.css`, or `script.js`:
 
 ```powershell
@@ -78,99 +77,74 @@ git commit -m "Update website content"
 git push origin main
 ```
 
-Vercel automatically detects the push to `main` and redeploys the live site within seconds.
+Cloudflare automatically detects the push to `main` and deploys the updated site live.
 
 ---
 
-## 4. Vercel Setup (Free Hobby Tier)
+## 4. Cloudflare Hosting Setup (Free Forever + Commercial-Allowed)
 
-1. Go to `https://vercel.com/new` and sign in with GitHub.
-2. If your new repo doesn't appear in the import list, click **Adjust GitHub App Permissions** (`github.com/apps/vercel/installations/...`) and grant access to the repository (or all repositories).
-3. Click **Import** next to your repository and verify:
-   - **Vercel Team:** Your **Hobby** team (free tier).
-   - **Root Directory:** `./`
-   - **Framework / Application Preset:** `Other`
-   - **Build and Output Settings:** Leave **Build Command**, **Output Directory**, and **Install Command** **OFF / empty** (handled by `vercel.json`).
-   - **Environment Variables:** Empty (unless your app needs them).
-   - **Pro Features (e.g., Automatic code and security reviews):** Do **not** click **Upgrade** if you want to stay on the free Hobby plan.
-4. Click **Deploy** and wait until Status shows **Ready**.
+### Step A: Connect GitHub Repo to Cloudflare
+1. Log in to `https://dash.cloudflare.com`.
+2. Left sidebar → **Compute (Workers & Pages)** → **Create**.
+3. Connect your GitHub account (`Yashharaniya`) and select your repository (e.g., `d-tiles`).
+4. For a pure static HTML/CSS/JS site in root:
+   - **Production branch:** `main`
+   - **Build command:** `None` (leave blank)
+   - **Root directory:** `/`
+5. Deploy, then open the project's **Domains** tab and toggle **ON** the `*.workers.dev` (or `*.pages.dev`) preview URL to verify your `index.html` loads cleanly (`200 OK`).
 
----
+### Step B: Add Your Domain to Cloudflare DNS (Free Plan)
+1. Left sidebar → **Domains** → **Add a domain** (or **Onboard a domain**).
+2. Enter your domain (e.g., `d-tile.in`), click **Continue**, and pick the **Free (\$0)** plan.
+3. Click **Continue to activation** — Cloudflare will show **2 assigned nameservers** (for `d-tile.in`, these are `betty.ns.cloudflare.com` and `zac.ns.cloudflare.com`).
 
-## 5. Connect a Custom Domain (Vercel + Hostinger)
+### Step C: Update Nameservers in Hostinger (No `.txt` Import Needed)
+1. **Verify domain email first (Hostinger requirement):** If **Change Nameservers** is disabled in Hostinger (`Changing nameservers is unavailable until you verify your email`), open the ICANN verification email from Hostinger (or resend it from **Domain Overview**), click the verify link, and refresh Hostinger.
+2. **Turn DNSSEC OFF:** Open **Hostinger → DNS / Nameservers → DNSSEC** and ensure no DNSSEC records are added.
+3. **Switch Nameservers:** Open **Hostinger → DNS / Nameservers → Change Nameservers → Change nameservers (custom)**, replace `horizon.dns-parking.com` / `orbit.dns-parking.com` with Cloudflare's 2 nameservers, and click **Save**.
+4. **Do NOT import a `.txt` DNS file in Hostinger** — once nameservers point to Cloudflare, Cloudflare manages all DNS records.
+5. Click **`I updated my nameservers`** in Cloudflare and wait ~15–60 minutes for `.in` propagation until Cloudflare shows the domain as **Active**.
 
-> **Important Order:** Add the domain in **Vercel first** (or right alongside DNS changes). If Hostinger DNS points to Vercel before the domain is added in Vercel, `http://` returns `404: DEPLOYMENT_NOT_FOUND` and `https://` fails with `ERR_CONNECTION_CLOSED` because Vercel has not generated an SSL certificate for that domain yet.
-
-### Step A: Add the Domain in Vercel
-1. Open your project in Vercel → **Domains** (left sidebar).
-2. Click **Add** / **Add Domain**.
-3. Enter `www.<yourdomain>` (e.g., `www.d-tile.in`).
-4. Keep **Redirect apex domains to www (recommended)** checked, and select **Connect to an environment → Production**.
-5. Click **Add Domain**.
-   - Vercel creates both `<yourdomain>` (308 redirect → `www.<yourdomain>`) and `www.<yourdomain>` (serving Production).
-   - Note the **A** record IP and **CNAME** target Vercel displays on the Domains screen (for `d-tile.in`, these were `76.76.21.21` and `cname.vercel-dns.com`).
-
-### Step B: Update DNS in Hostinger
-Open **Hostinger hPanel → Domains → `<yourdomain>` → DNS / Nameservers**.
-
-You can update DNS in **either** of two ways:
-
-#### Method 1 — Edit Records Directly in Hostinger (Fastest)
-1. Update the root **`A`** record:
-   - **Type:** `A`
-   - **Name:** `@`
-   - **Content / Points to:** `76.76.21.21` *(or the exact A IP shown in Vercel Domains)*
-   - **TTL:** `300` (or `60`)
-2. Update the **`www`** **`CNAME`** record:
-   - **Type:** `CNAME`
-   - **Name:** `www`
-   - **Content / Target:** `cname.vercel-dns.com` *(or the exact CNAME target shown in Vercel Domains)*
-   - **TTL:** `300`
-3. Remove any conflicting `A` or `AAAA` records on `@` or `www` if present.
-
-#### Method 2 — Import a Zone File (`.txt`)
-Export your existing zone file from Hostinger (**Export**), replace the parking `A` IP and `www` `CNAME`, and upload it via **Import**:
-
-```text
-; Zone file for d-tile.in configured for Vercel
-$ORIGIN d-tile.in
-$TTL 3600
-
-@                              3600 IN SOA   orbit.dns-parking.com. dns.hostinger.com. 2026121904 10000 2400 604800 600
-@                              300 IN A     76.76.21.21
-@                              86400 IN NS    horizon.dns-parking.com.
-                               86400 IN NS    orbit.dns-parking.com.
-@                              3600 IN TXT   "v=spf1 -all"
-_dmarc                         3600 IN TXT   "v=DMARC1; p=reject"
-www                            300 IN CNAME cname.vercel-dns.com.
-```
+### Step D: Clean Old DNS Records & Attach Custom Domains in Cloudflare
+1. Once Cloudflare shows your domain is **Active**, go to **Domains → `<yourdomain>` → DNS → Records**:
+   - Delete any conflicting `A` or `CNAME` records imported from an old host (such as `76.76.21.21` or `cname.vercel-dns.com`) so Cloudflare doesn't throw *"already has externally managed DNS records"*.
+   - Keep `TXT` (`_dmarc`, `v=spf1 -all`) / `MX` records untouched if needed.
+2. Go to **Workers & Pages → `<project>` → Domains → `+ Add Domain`**:
+   - Click `<yourdomain> >` → leave **Subdomain** blank → **Add domain** (adds `d-tile.in`).
+   - Click **`+ Add Domain`** again → click `<yourdomain> >` → type **`www`** only *(NOT `www.d-tile.in`, because `.d-tile.in` is appended automatically!)* → **Add domain** (adds `www.d-tile.in`).
 
 ---
 
-## 6. Verification & Troubleshooting
+## 5. Verification & Troubleshooting
 
-### Check DNS Propagation
+### Verify DNS & Live HTTPS
 ```powershell
-nslookup d-tile.in
-nslookup www.d-tile.in
+nslookup -type=NS d-tile.in 1.1.1.1
+nslookup d-tile.in 1.1.1.1
+nslookup www.d-tile.in 1.1.1.1
+curl.exe -I https://d-tile.in
+curl.exe -I https://www.d-tile.in
 ```
-Expected:
-- `d-tile.in` resolves to `76.76.21.21` (or the A IP Vercel gave you).
-- `www.d-tile.in` resolves via `cname.vercel-dns.com`.
 
-### Check Live HTTPS & Redirect
-```powershell
-curl.exe -I -L https://d-tile.in
-```
 Expected:
-- First response: `HTTP/1.1 308 Permanent Redirect` → `Location: https://www.d-tile.in/`
-- Second response: `HTTP/1.1 200 OK`, `Server: Vercel`
+- `1.1.1.1` shows Cloudflare nameservers (`betty.ns.cloudflare.com`, `zac.ns.cloudflare.com`) and Cloudflare edge IPs (`104.21.x.x` / `172.67.x.x`).
+- `curl.exe -I https://d-tile.in` returns `HTTP/1.1 200 OK`, `Server: cloudflare`.
 
-### Common Errors & Fixes
-| Symptom / Error | Cause | Fix |
+### Common Issues & Fixes
+| Issue | Cause | Fix |
 |---|---|---|
-| `Command "index.html" exited with 127` | `index.html` was typed into Vercel **Build Command** | Include `vercel.json` with `"buildCommand": null`, `"framework": null`, `"outputDirectory": "."` (or turn Build Command override OFF in Vercel Settings). |
-| `404: DEPLOYMENT_NOT_FOUND` (`Server: Vercel`) | DNS points to Vercel, but domain is not added in Vercel project **Domains** | Add the domain in Vercel **Project → Domains → Production**. |
-| `ERR_CONNECTION_CLOSED` on `https://` | SSL certificate not issued yet (domain missing in Vercel or still generating) | Add domain in Vercel **Domains**, wait 30–60s for **Generating SSL Certificate** to complete, then hard-refresh (`Ctrl+Shift+R`). |
-| Repo missing in Vercel import list | Vercel GitHub App doesn't have access to the new repo | Click **Adjust GitHub App Permissions** and select the new repo. |
-| Browser automation (`chrome-devtools-mcp`) won't start | Local Node.js version is too old (e.g., `v20.11.1` when `20.19.0+` / `22.12.0+` is required) | Upgrade Node.js LTS (`20.19+` or `22.12+`) if you want AI browser control. |
+| `Changing nameservers is unavailable until you verify your email` | Hostinger ICANN domain email unverified | Check inbox/spam for Hostinger verification link (or resend in **Domain Overview**), verify, then refresh. |
+| Domain stuck on `pending` in Cloudflare | `.in` registry still propagating, or DNSSEC is ON | Wait 15–60 min, confirm DNSSEC is OFF in Hostinger, and check `nslookup -type=NS <domain> 1.1.1.1`. |
+| `already has externally managed DNS records (A, CNAME, etc)` | Old `A` or `CNAME` records exist in Cloudflare DNS | Delete the conflicting `A`/`CNAME` rows under **Cloudflare → Domains → `<domain>` → DNS → Records**, then re-add the custom domain. |
+| Created `www.d-tile.in.d-tile.in` by mistake | Typed full domain into Subdomain field | Remove it and enter only `www` in the Subdomain field. |
+| `Command "index.html" exited with 127` (if using Vercel) | `index.html` entered as Vercel Build Command | Include `vercel.json` with `"buildCommand": null`, `"framework": null`, `"outputDirectory": "."`. |
+
+---
+
+## 6. Alternative: Vercel Hobby (Personal / Non-Commercial Only)
+
+If you ever host a personal/non-commercial project on **Vercel Hobby** (`$0/month`):
+- Keep **Hobby** selected (do **not** click the 14-day Pro Trial **Upgrade**).
+- Keep `vercel.json` in the repo root and leave Build/Output/Install commands **OFF** in Vercel.
+- Add `www.<domain>` (with **Redirect apex domains to www**) in **Vercel → Project → Domains**, and set Hostinger `A` `@ -> 76.76.21.21` and `CNAME` `www -> cname.vercel-dns.com`.
+- Note: Vercel Hobby prohibits commercial business use under Vercel's Terms of Service, whereas **Cloudflare Free** allows commercial websites.
