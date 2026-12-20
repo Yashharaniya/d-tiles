@@ -1,0 +1,97 @@
+{
+  "hero-landscape": {
+    "webp": "./assets/renders/hero-landscape.webp",
+    "avif": "./assets/renders/hero-landscape.avif",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JaQAAXy1LwjC8sAD+8NxwqDq49hpY70QniWoSbpCE33RmzNXwPhdR12zBS3ooL3FdADXCGiHMWnPVlxfE80g4uLkAAA=="
+  },
+  "hero-portrait": {
+    "webp": "./assets/renders/hero-portrait.webp",
+    "avif": "./assets/renders/hero-portrait.avif",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwBACdASoUABkAPu1ipk4ppSMiMBgMATAdiWkAACnJHvyuZIljaAj16hh6aVKcGgAA/vEZmpVd+yzpSfnVb6MhA0GZ/greUe9T0FqI1QyM7NfPizoXF3fMnXzzwUATzFdYOnN2SdGsz+AdEtjU2himbjQtJLttlitW6LepwDpJcc/t/mAb/Et3xgAAAA=="
+  },
+  "statuario-slab": {
+    "webp": "./assets/renders/statuario-slab.webp",
+    "avif": "./assets/renders/statuario-slab.avif",
+    "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABQAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JaQAAUyxkyebQAAD+8N36wGQOOE9R0t3/cEhI/lfFj46+3oy2X7P8T3idDymAgNI3GwJSQwAAAA=="
+  },
+  "nero-marquina-slab": {
+    "webp": "./assets/renders/nero-marquina-slab.webp",
+    "avif": "./assets/renders/nero-marquina-slab.avif",
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABQAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JaQAAXBuRGDetUAD+8M40d/mVMSSiqlgMBjv3rC9PCsAA"
+  },
+  "travertine-slab": {
+    "webp": "./assets/renders/travertine-slab.webp",
+    "avif": "./assets/renders/travertine-slab.avif",
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAUyxkyjDWAAD+8N36v59QXn4LZ4LOaWKi63DHcgKeVVUdzH3wNLijbOWgQ24U0FAA"
+  },
+  "terrazzo-slab": {
+    "webp": "./assets/renders/terrazzo-slab.webp",
+    "avif": "./assets/renders/terrazzo-slab.avif",
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAUyxkyjDWAAD+8N8YHSC/bVKK8qvjccaTnD7jMZXrIB1RcSUKJlvVzWwUyKxoKAAA"
+  },
+  "fluted-relief-slab": {
+    "webp": "./assets/renders/fluted-relief-slab.webp",
+    "avif": "./assets/renders/fluted-relief-slab.avif",
+    "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAUyxkyjDWAAD+8N8YHSC/bVKLjdt3eIhGQXd44zGiaziHvlnb8wiRRv8jluKAAA=="
+  },
+  "oak-timber-slab": {
+    "webp": "./assets/renders/oak-timber-slab.webp",
+    "avif": "./assets/renders/oak-timber-slab.avif",
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwC/OB7A7CFp/oAA/vDfFq0GTfCEh63dfcfafg15lOcASvLwyS+tS4owjW7ccYLhwAAA"
+  },
+  "statuario-grid": {
+    "webp": "./assets/renders/statuario-grid.webp",
+    "avif": "./assets/renders/statuario-grid.avif",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwAFgAFrVYYcTTUvawAA/vDf/Hcurvo11HilB5Gz9NaAmM+3811/YcWi7nBJwcav65FfYkueAWOwxVBnGJPZbMl9A4AA"
+  },
+  "nero-marquina-grid": {
+    "webp": "./assets/renders/nero-marquina-grid.webp",
+    "avif": "./assets/renders/nero-marquina-grid.avif",
+    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAwCdASoUAA8APu1mqk4ppaOiMAgBMB2JaQAAQSENcETXkAD+8N9AD2xLJDtCh+xqTYn31a1zPzEIWj4cW0/WKg7O1QbeiDLZsV9uKAA="
+  },
+  "travertine-grid": {
+    "webp": "./assets/renders/travertine-grid.webp",
+    "avif": "./assets/renders/travertine-grid.avif",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUAA8APu1kqU2ppaQiMAgBMB2JZwAAUq8FuYRQBvjCQAD+8N/76vkvAibrwALIJDgYG82EFzF71XjIxc3FAUkeh/2NJfwIvQ6J/S+TVzsSloS02DgAAA=="
+  },
+  "terrazzo-grid": {
+    "webp": "./assets/renders/terrazzo-grid.webp",
+    "avif": "./assets/renders/terrazzo-grid.avif",
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUAA8APu1kq04ppaQiMAgBMB2JZwDImBkN2/HeEEwkYAD+8N/7OkWoi7FpzGWufjl536MZWqjy4q6q8KxaT4T3lWx51p/4nLOspOANMCbMvLktOdISb2UAAAA="
+  },
+  "fluted-relief-grid": {
+    "webp": "./assets/renders/fluted-relief-grid.webp",
+    "avif": "./assets/renders/fluted-relief-grid.avif",
+    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoUAA8APu1mq04ppaQiMAgBMB2JZwAATBPKN8+hOEVE4AD+8N/6bZt4No89BdogRmAZGB7EFzCF/fMEf6sRpTmYr/8Z9u5tlEtta9FNDn4pOigxhoGAAA=="
+  },
+  "oak-timber-grid": {
+    "webp": "./assets/renders/oak-timber-grid.webp",
+    "avif": "./assets/renders/oak-timber-grid.avif",
+    "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYgCo9BjcAAE+Rxu9AAD+8N/22ncYNpfoDv8wfj9ZHs01HypUQY/2Dd3mF1jiCQRvMeyX+dVFbpmCfKbsH1SYEL2AfQAA"
+  },
+  "macro-gloss": {
+    "webp": "./assets/renders/macro-gloss.webp",
+    "avif": "./assets/renders/macro-gloss.avif",
+    "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAwCdASoUAA8APu1iqk2ppaQiMAgBMB2JaQAAW+tMuA4AAP7tMv1isuDFZrfXUv1EhgAA"
+  },
+  "macro-satin": {
+    "webp": "./assets/renders/macro-satin.webp",
+    "avif": "./assets/renders/macro-satin.avif",
+    "lqip": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAwCdASoUAA8APu1iqk2ppaQiMAgBMB2JaQAAW+tMuVcAAP7tMv1isuDL9V2lge/EhgAA"
+  },
+  "macro-matte": {
+    "webp": "./assets/renders/macro-matte.webp",
+    "avif": "./assets/renders/macro-matte.avif",
+    "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAgCdASoUAA8APu1iqU2ppaQiMAgBMB2JaQAAe/QAAP7v93Z0nBxEpJl+Dq2XAyQwAA=="
+  },
+  "macro-carving": {
+    "webp": "./assets/renders/macro-carving.webp",
+    "avif": "./assets/renders/macro-carving.avif",
+    "lqip": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAAAwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JaQAAW+q0Us8AAP7tNN0aORr3JDAA"
+  },
+  "edge-profile": {
+    "webp": "./assets/renders/edge-profile.webp",
+    "avif": "./assets/renders/edge-profile.avif",
+    "lqip": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JaQAAUtrdniYAAP7ytPtQlNzep3+IFJXb4NSi8dRd44AA"
+  }
+}

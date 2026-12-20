@@ -1,4 +1,11 @@
 d-tile.in-vercel.txt
 cutomerdata/
+D_TILE_MASTER_PROMPT_FINAL.md
 .DS_Store
-
+node_modules/
+dist/
+.vite/
+qa/
+*.local
+.env
+.env.*

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://d-tile.in/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://d-tile.in/assets/og-image.jpg</image:loc>
+      <image:title>D-Tile / DTiles (D Tiles Sanitaryware) — Vitrified Tiles &amp; Sanitaryware 3D Studio, Morbi</image:title>
+      <image:caption>Official D-Tile (D Tiles / DTile) porcelain slab studio and sanitaryware showcase on Jetpar Road, Morbi, Gujarat.</image:caption>
+    </image:image>
+  </url>
+</urlset>

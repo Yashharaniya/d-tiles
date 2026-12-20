@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+
+  --color-obsidian: #0d0f14;
+  --color-obsidian-elevated: #151922;
+  --color-obsidian-line: #232836;
+  --color-porcelain: #f7f5f0;
+  --color-porcelain-alt: #ece7de;
+  --color-porcelain-line: #d8d1c5;
+  --color-ink-dark: #14171f;
+  --color-ink-muted: #525866;
+  --color-chalk: #f3f1ec;
+  --color-chalk-muted: #a6aec0;
+  --color-cobalt: #0a4da1;
+  --color-cobalt-light: #1662c4;
+  --color-cerulean: #1db5e8;
+  --color-champagne: #c8a96a;
+  --color-champagne-soft: #dfd0ae;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0d0f14;
+  --bg-obsidian-card: #151922;
+  --bg-porcelain: #f7f5f0;
+  --bg-porcelain-alt: #ece7de;
+  --accent-cobalt: #0a4da1;
+  --accent-cerulean: #1db5e8;
+  --accent-champagne: #c8a96a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --nav-offset: 5rem;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-obsidian);
+  color: #f3f1ec;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  background-color: var(--bg-obsidian);
+}
+
+/* Offset anchor targets beneath sticky navbar */
+section[id] {
+  scroll-margin-top: var(--nav-offset);
+}
+
+/* Fluid editorial typography */
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 6.2vw + 0.75rem, 6.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 4vw + 0.6rem, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.display-card {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.3vw + 0.9rem, 1.85rem);
+  line-height: 1.15;
+  font-weight: 500;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6875rem, 0.25vw + 0.64rem, 0.78rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle luxury film grain overlay for dark sections (transform-only steps) */
+@keyframes filmGrainShift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-2%, 1%, 0); }
+  40% { transform: translate3d(1%, -2%, 0); }
+  60% { transform: translate3d(-1%, -1%, 0); }
+  80% { transform: translate3d(2%, 1%, 0); }
+}
+
+.film-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: -4%;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: filmGrainShift 2.8s steps(6) infinite;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.poster-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(200, 169, 106, 0.14) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: shimmerSweep 1.6s ease-in-out infinite;
+}
+
+@keyframes waGentlePulse {
+  0% { box-shadow: 0 0 0 0 rgba(29, 181, 232, 0.45); transform: scale(1); }
+  50% { box-shadow: 0 0 0 14px rgba(29, 181, 232, 0); transform: scale(1.06); }
+  100% { box-shadow: 0 0 0 0 rgba(29, 181, 232, 0); transform: scale(1); }
+}
+
+.wa-attention-once {
+  animation: waGentlePulse 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Spotlight sheen surface for cards (transform-only translate controlled by --sx / --sy) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  transform: translate3d(var(--spot-x, 0px), var(--spot-y, 0px), 0);
+  background: radial-gradient(
+    circle at center,
+    rgba(200, 169, 106, 0.16) 0%,
+    rgba(29, 181, 232, 0.06) 30%,
+    transparent 62%
+  );
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+/* Fill-wipe hover for fine-pointer buttons */
+.btn-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-wipe-bg {
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-wipe:hover .btn-wipe-bg,
+  .btn-wipe:focus-visible .btn-wipe-bg {
+    transform: scaleX(1);
+  }
+}
+
+/* Subtle horizontal scroller without ugly desktop scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid #1db5e8;
+  outline-offset: 2px;
+}
+
+/* Prevent iOS zoom on form focus */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Mask utility for SplitText lines */
+.split-line-mask {
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+/* Reduced motion hard overrides */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain,
+  .marquee-track,
+  .poster-shimmer::after,
+  .wa-attention-once {
+    animation: none !important;
+  }
+  .btn-wipe-bg {
+    transition: none !important;
+  }
+}

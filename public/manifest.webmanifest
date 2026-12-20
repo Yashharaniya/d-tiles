@@ -1,0 +1,28 @@
+{
+  "name": "D-Tile (D Tiles / DTiles) — Vitrified Tiles & Sanitaryware",
+  "short_name": "D-Tile",
+  "description": "Official web showroom of D-Tile / DTiles (D Tiles Sanitaryware) in Morbi, Gujarat — vitrified tiles, porcelain slabs, and architectural sanitaryware.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D0F14",
+  "theme_color": "#0D0F14",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
