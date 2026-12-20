@@ -199,6 +199,9 @@ describe('TileStudioSection & CollectionsSection interactivity', () => {
     fireEvent.click(focusBtn);
     expect(screen.getByRole('button', { name: /Close Focus/i })).toHaveAttribute('aria-pressed', 'true');
 
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByRole('button', { name: /Optical Focus/i })).toHaveAttribute('aria-pressed', 'false');
+
     fireEvent.click(screen.getByRole('button', { name: /Inspect in 3D Studio/i }));
     expect(useStudioStore.getState().selectedPreset).toBe('fluted-relief');
     expect(useStudioStore.getState().selectedFinish).toBe('matte');

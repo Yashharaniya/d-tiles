@@ -135,6 +135,18 @@ export function OpticalCylinderSection() {
     [webglUnsupported],
   );
 
+  useEffect(() => {
+    if (!focused) return;
+    const onGlobalEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        engineRef.current?.closeFocus();
+      }
+    };
+    window.addEventListener('keydown', onGlobalEsc);
+    return () => window.removeEventListener('keydown', onGlobalEsc);
+  }, [focused]);
+
   const handleStageKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
